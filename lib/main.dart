@@ -12,7 +12,7 @@ import 'package:park_smart/screens/pages/parksmart_home_screen.dart';
 import 'package:park_smart/screens/pages/parksmart_map_screen.dart';
 import 'package:park_smart/screens/pages/parksmart_smart_filters_screen.dart';
 import 'package:park_smart/screens/pages/parking_booking_flow.dart';
-import 'package:park_smart/screens/pages/petrol_ev_stations_screen.dart';
+import 'package:park_smart/screens/pages/petrol_and_services_screen.dart';
 import 'package:park_smart/screens/pages/notifications_screen.dart';
 import 'package:park_smart/screens/pages/profile_screen.dart';
 import 'package:park_smart/screens/pages/help_support_screen.dart';
@@ -185,7 +185,16 @@ class ParkSmartApp extends StatelessWidget {
           case _petrolEvStationsRoute:
             return MaterialPageRoute<void>(
               settings: settings,
-              builder: (context) => const PetrolEvStationsScreen(),
+              builder: (context) => PetrolAndServicesScreen(
+                onTabChanged: (index) => _handleBottomTab(context, index),
+                onDirections: (_) => Navigator.of(context).pushNamed(_mapRoute),
+                onReserve: (facility) =>
+                    Navigator.of(context)
+                        .pushNamed(_parkingBookingRoute, arguments: facility),
+                onParkAi: () => Navigator.of(context).pushNamed(_parkAiRoute),
+                onDispatch: () =>
+                    Navigator.of(context).pushNamed(_roadAssistanceRoute),
+              ),
             );
           case _restaurantsRoute:
             return MaterialPageRoute<void>(
