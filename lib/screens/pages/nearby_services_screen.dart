@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NearbyServicesScreen extends StatefulWidget {
   const NearbyServicesScreen({super.key});
@@ -96,8 +96,10 @@ class _NearbyServicesScreenState extends State<NearbyServicesScreen> {
     final filteredServices = _selectedCategoryIndex == null
         ? _services
         : _services
-            .where((s) => s.category == _categories[_selectedCategoryIndex!].title)
-            .toList();
+              .where(
+                (s) => s.category == _categories[_selectedCategoryIndex!].title,
+              )
+              .toList();
 
     return Scaffold(
       backgroundColor: const Color(0xFFF6F9FC),
@@ -135,7 +137,10 @@ class _NearbyServicesScreenState extends State<NearbyServicesScreen> {
                   onTap: () => setState(() => _selectedCategoryIndex = null),
                   borderRadius: BorderRadius.circular(20),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
                     decoration: BoxDecoration(
                       color: _mintBg,
                       borderRadius: BorderRadius.circular(20),
@@ -146,7 +151,7 @@ class _NearbyServicesScreenState extends State<NearbyServicesScreen> {
                         Icon(Icons.location_on, size: 15, color: _mintText),
                         SizedBox(width: 4),
                         Text(
-                          'Thrissur',
+                          'Thrissur, Kerala',
                           style: TextStyle(
                             color: _mintText,
                             fontWeight: FontWeight.w700,
@@ -184,7 +189,10 @@ class _NearbyServicesScreenState extends State<NearbyServicesScreen> {
                   },
                   borderRadius: BorderRadius.circular(22),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(22),
@@ -287,7 +295,10 @@ class _NearbyServicesScreenState extends State<NearbyServicesScreen> {
                               'Breakdown call, battery jump, flat tyre & towing',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(color: Colors.white70, fontSize: 12.5),
+                              style: TextStyle(
+                                color: Colors.white70,
+                                fontSize: 12.5,
+                              ),
                             ),
                           ],
                         ),
@@ -301,7 +312,9 @@ class _NearbyServicesScreenState extends State<NearbyServicesScreen> {
                         child: FilledButton.icon(
                           onPressed: () {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Opening Road Assistance...')),
+                              const SnackBar(
+                                content: Text('Opening Road Assistance...'),
+                              ),
                             );
                           },
                           icon: const Icon(Icons.build_outlined, size: 17),
@@ -321,7 +334,9 @@ class _NearbyServicesScreenState extends State<NearbyServicesScreen> {
                         child: FilledButton.icon(
                           onPressed: () {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Calling 24/7 Helpline...')),
+                              const SnackBar(
+                                content: Text('Calling 24/7 Helpline...'),
+                              ),
                             );
                           },
                           icon: const Icon(Icons.phone_outlined, size: 17),
@@ -352,7 +367,10 @@ class _NearbyServicesScreenState extends State<NearbyServicesScreen> {
               },
               borderRadius: BorderRadius.circular(22),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(22),
@@ -367,7 +385,10 @@ class _NearbyServicesScreenState extends State<NearbyServicesScreen> {
                         color: _mintBg,
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Icon(Icons.shopping_bag_outlined, color: _mintText),
+                      child: const Icon(
+                        Icons.shopping_bag_outlined,
+                        color: _mintText,
+                      ),
                     ),
                     const SizedBox(width: 14),
                     const Expanded(
@@ -482,10 +503,17 @@ class _NearbyServicesScreenState extends State<NearbyServicesScreen> {
                                 FilledButton.icon(
                                   onPressed: () {
                                     ScaffoldMessenger.of(context).showSnackBar(
-                                      SnackBar(content: Text('Navigating to ${item.name}...')),
+                                      SnackBar(
+                                        content: Text(
+                                          'Navigating to ${item.name}...',
+                                        ),
+                                      ),
                                     );
                                   },
-                                  icon: const Icon(Icons.near_me_outlined, size: 15),
+                                  icon: const Icon(
+                                    Icons.near_me_outlined,
+                                    size: 15,
+                                  ),
                                   label: const Text('Go'),
                                   style: FilledButton.styleFrom(
                                     backgroundColor: const Color(0xFFEDF3F8),
@@ -496,7 +524,8 @@ class _NearbyServicesScreenState extends State<NearbyServicesScreen> {
                                       vertical: 8,
                                     ),
                                     minimumSize: Size.zero,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(14),
                                     ),
@@ -588,7 +617,9 @@ class _NearbyBottomNav extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(items.length, (i) {
           final active = i == currentIndex;
-          final color = active ? const Color(0xFF0E253D) : const Color(0xFF5A6B7C);
+          final color = active
+              ? const Color(0xFF0E253D)
+              : const Color(0xFF5A6B7C);
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [

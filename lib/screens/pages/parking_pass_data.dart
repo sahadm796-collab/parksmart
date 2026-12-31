@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const SmartParkingApp());
@@ -165,10 +165,7 @@ class _ParkingBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  const _ParkingBottomNav({
-    required this.currentIndex,
-    required this.onTap,
-  });
+  const _ParkingBottomNav({required this.currentIndex, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -254,12 +251,18 @@ class ConfirmationScreen extends StatelessWidget {
                 style: TextButton.styleFrom(
                   backgroundColor: ParkingPalette.softBlue,
                   foregroundColor: ParkingPalette.navy,
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),
                 ),
-                child: const Text('Done', style: TextStyle(fontWeight: FontWeight.w600)),
+                child: const Text(
+                  'Done',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
               ),
             ],
           ),
@@ -269,7 +272,10 @@ class ConfirmationScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 24,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(24),
@@ -303,11 +309,17 @@ class ConfirmationScreen extends StatelessWidget {
                     Text(
                       'Slot ${data.bay} is reserved and ready for your arrival.',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: ParkingPalette.slate, fontSize: 13.5),
+                      style: const TextStyle(
+                        color: ParkingPalette.slate,
+                        fontSize: 13.5,
+                      ),
                     ),
                     const SizedBox(height: 14),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 5,
+                      ),
                       decoration: BoxDecoration(
                         color: ParkingPalette.softBlue,
                         borderRadius: BorderRadius.circular(20),
@@ -343,7 +355,10 @@ class ConfirmationScreen extends StatelessWidget {
                             width: 48,
                             height: 48,
                             color: ParkingPalette.softBlue,
-                            child: const Icon(Icons.local_parking, color: ParkingPalette.navy),
+                            child: const Icon(
+                              Icons.local_parking,
+                              color: ParkingPalette.navy,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -370,7 +385,10 @@ class ConfirmationScreen extends StatelessWidget {
                           ),
                         ),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
                           decoration: BoxDecoration(
                             color: ParkingPalette.mintBg,
                             borderRadius: BorderRadius.circular(10),
@@ -391,15 +409,35 @@ class ConfirmationScreen extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        Expanded(child: _MetaItem(label: 'Date & Time', value: data.dateTime)),
-                        Expanded(child: _MetaItem(label: 'Vehicle', value: data.vehicle)),
+                        Expanded(
+                          child: _MetaItem(
+                            label: 'Date & Time',
+                            value: data.dateTime,
+                          ),
+                        ),
+                        Expanded(
+                          child: _MetaItem(
+                            label: 'Vehicle',
+                            value: data.vehicle,
+                          ),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 12),
                     Row(
                       children: [
-                        Expanded(child: _MetaItem(label: 'Entry Gate', value: data.entryGate)),
-                        Expanded(child: _MetaItem(label: 'Total Paid', value: data.totalPaid)),
+                        Expanded(
+                          child: _MetaItem(
+                            label: 'Entry Gate',
+                            value: data.entryGate,
+                          ),
+                        ),
+                        Expanded(
+                          child: _MetaItem(
+                            label: 'Total Paid',
+                            value: data.totalPaid,
+                          ),
+                        ),
                       ],
                     ),
                   ],
@@ -414,7 +452,9 @@ class ConfirmationScreen extends StatelessWidget {
                   backgroundColor: ParkingPalette.green,
                   foregroundColor: Colors.white,
                   minimumSize: const Size.fromHeight(52),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                 ),
               ),
               const SizedBox(height: 10),
@@ -427,7 +467,9 @@ class ConfirmationScreen extends StatelessWidget {
                   backgroundColor: Colors.white,
                   side: const BorderSide(color: ParkingPalette.border),
                   minimumSize: const Size.fromHeight(50),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                 ),
               ),
             ],
@@ -521,7 +563,10 @@ class RouteNavigationScreen extends StatelessWidget {
                   height: 170,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: const Color(0xFF9AC5A8), width: 18),
+                    border: Border.all(
+                      color: const Color(0xFF9AC5A8),
+                      width: 18,
+                    ),
                     color: Colors.white.withValues(alpha: 0.7),
                   ),
                   child: const Center(
@@ -539,7 +584,10 @@ class RouteNavigationScreen extends StatelessWidget {
                 top: 14,
                 left: 14,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
@@ -547,11 +595,17 @@ class RouteNavigationScreen extends StatelessWidget {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      CircleAvatar(radius: 4, backgroundColor: ParkingPalette.green),
+                      CircleAvatar(
+                        radius: 4,
+                        backgroundColor: ParkingPalette.green,
+                      ),
                       SizedBox(width: 6),
                       Text(
                         'Gate B • Live Route',
-                        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ],
                   ),
@@ -602,13 +656,19 @@ class RouteNavigationScreen extends StatelessWidget {
                         ),
                         Text(
                           '${data.hubName} • Slot ${data.bay}',
-                          style: const TextStyle(fontSize: 12.5, color: ParkingPalette.slate),
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            color: ParkingPalette.slate,
+                          ),
                         ),
                       ],
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 5,
+                    ),
                     decoration: BoxDecoration(
                       color: ParkingPalette.mintBg,
                       borderRadius: BorderRadius.circular(12),
@@ -626,14 +686,21 @@ class RouteNavigationScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: ParkingPalette.softBlue,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.sensors, size: 18, color: ParkingPalette.navy),
+                    const Icon(
+                      Icons.sensors,
+                      size: 18,
+                      color: ParkingPalette.navy,
+                    ),
                     const SizedBox(width: 8),
                     Text(
                       'Gate B auto-verifies ${data.vehicle}',
@@ -656,7 +723,9 @@ class RouteNavigationScreen extends StatelessWidget {
                         foregroundColor: ParkingPalette.navy,
                         side: const BorderSide(color: ParkingPalette.border),
                         minimumSize: const Size.fromHeight(48),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                       ),
                       child: const Text('Show QR Pass'),
                     ),
@@ -669,7 +738,9 @@ class RouteNavigationScreen extends StatelessWidget {
                         backgroundColor: ParkingPalette.green,
                         foregroundColor: Colors.white,
                         minimumSize: const Size.fromHeight(48),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                       ),
                       child: const Text('Check In at Gate'),
                     ),
@@ -721,7 +792,10 @@ class SmartParkingPassScreen extends StatelessWidget {
             if (!compact)
               IconButton(
                 onPressed: onToggleCompact,
-                icon: const Icon(Icons.receipt_long_outlined, color: ParkingPalette.navy),
+                icon: const Icon(
+                  Icons.receipt_long_outlined,
+                  color: ParkingPalette.navy,
+                ),
                 style: IconButton.styleFrom(backgroundColor: Colors.white),
               )
             else
@@ -754,7 +828,10 @@ class SmartParkingPassScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: ParkingPalette.mintBg,
                             borderRadius: BorderRadius.circular(20),
@@ -770,7 +847,10 @@ class SmartParkingPassScreen extends StatelessWidget {
                         ),
                         Text(
                           data.passId,
-                          style: const TextStyle(color: Colors.white70, fontSize: 11),
+                          style: const TextStyle(
+                            color: Colors.white70,
+                            fontSize: 11,
+                          ),
                         ),
                       ],
                     ),
@@ -780,7 +860,10 @@ class SmartParkingPassScreen extends StatelessWidget {
                         CircleAvatar(
                           radius: 22,
                           backgroundColor: Colors.white12,
-                          child: const Icon(Icons.local_parking, color: Colors.white),
+                          child: const Icon(
+                            Icons.local_parking,
+                            color: Colors.white,
+                          ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -797,7 +880,10 @@ class SmartParkingPassScreen extends StatelessWidget {
                               ),
                               Text(
                                 '${data.hubSubtitle} Covered',
-                                style: const TextStyle(color: Colors.white70, fontSize: 12),
+                                style: const TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 12,
+                                ),
                               ),
                             ],
                           ),
@@ -842,11 +928,18 @@ class SmartParkingPassScreen extends StatelessWidget {
                     const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.wb_sunny_outlined, size: 15, color: Color(0xFFE09F1F)),
+                        Icon(
+                          Icons.wb_sunny_outlined,
+                          size: 15,
+                          color: Color(0xFFE09F1F),
+                        ),
                         SizedBox(width: 6),
                         Text(
                           'Hold near Smart Gate B scanner on entry & exit',
-                          style: TextStyle(fontSize: 12, color: ParkingPalette.slate),
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: ParkingPalette.slate,
+                          ),
                         ),
                       ],
                     ),
@@ -870,7 +963,9 @@ class SmartParkingPassScreen extends StatelessWidget {
                     backgroundColor: Colors.white,
                     side: const BorderSide(color: ParkingPalette.border),
                     minimumSize: const Size.fromHeight(48),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                 ),
               ),
@@ -885,7 +980,9 @@ class SmartParkingPassScreen extends StatelessWidget {
                     backgroundColor: Colors.white,
                     side: const BorderSide(color: ParkingPalette.border),
                     minimumSize: const Size.fromHeight(48),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
                   ),
                 ),
               ),
@@ -900,7 +997,9 @@ class SmartParkingPassScreen extends StatelessWidget {
               backgroundColor: ParkingPalette.green,
               foregroundColor: Colors.white,
               minimumSize: const Size.fromHeight(52),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
             ),
           ),
         ],
@@ -942,7 +1041,10 @@ class _MetaItem extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(fontSize: 11.5, color: ParkingPalette.slate)),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 11.5, color: ParkingPalette.slate),
+        ),
         const SizedBox(height: 3),
         Text(
           value,
@@ -969,7 +1071,10 @@ class _PassStat extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(color: Colors.white60, fontSize: 11.5)),
+        Text(
+          label,
+          style: const TextStyle(color: Colors.white60, fontSize: 11.5),
+        ),
         const SizedBox(height: 4),
         Text(
           value,
@@ -1034,7 +1139,9 @@ class _StylizedQrPlaceholder extends StatelessWidget {
                   children: List.generate(9, (i) {
                     return Container(
                       decoration: BoxDecoration(
-                        color: i == 4 ? ParkingPalette.green : ParkingPalette.navy,
+                        color: i == 4
+                            ? ParkingPalette.green
+                            : ParkingPalette.navy,
                         borderRadius: BorderRadius.circular(3),
                       ),
                     );

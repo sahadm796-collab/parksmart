@@ -1,232 +1,197 @@
-// File: lib/screens/smart_parking_home_screen.dart
+import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter/material.dart';
+typedef HomeTabChanged = void Function(int index);
 
 class SmartParkingHomeScreen extends StatefulWidget {
-  const SmartParkingHomeScreen({super.key});
+  const SmartParkingHomeScreen({
+    super.key,
+    this.onTabChanged,
+    this.onExplore,
+    this.onBookings,
+    this.onNotifications,
+    this.onProfile,
+    this.onFacilityDetails,
+    this.onParkAi,
+    this.onFindParking,
+    this.onPetrolStations,
+    this.onRoadAssistance,
+    this.onRestaurants,
+    this.onShopsDining,
+    this.onNearbyServices,
+    this.onCarAccessories,
+    this.onFilters,
+    this.onForecast,
+  });
+
+  final HomeTabChanged? onTabChanged;
+  final VoidCallback? onExplore;
+  final VoidCallback? onBookings;
+  final VoidCallback? onNotifications;
+  final VoidCallback? onProfile;
+  final VoidCallback? onFacilityDetails;
+  final VoidCallback? onParkAi;
+  final VoidCallback? onFindParking;
+  final VoidCallback? onPetrolStations;
+  final VoidCallback? onRoadAssistance;
+  final VoidCallback? onRestaurants;
+  final VoidCallback? onShopsDining;
+  final VoidCallback? onNearbyServices;
+  final VoidCallback? onCarAccessories;
+  final VoidCallback? onFilters;
+  final VoidCallback? onForecast;
 
   @override
   State<SmartParkingHomeScreen> createState() => _SmartParkingHomeScreenState();
 }
 
 class _SmartParkingHomeScreenState extends State<SmartParkingHomeScreen> {
-  int _selectedNavIndex = 0;
+  static const _background = Color(0xFFF6F8FA);
+  static const _navy = Color(0xFF10243E);
+  static const _teal = Color(0xFF0E2F3D);
+  static const _green = Color(0xFF16A34A);
+  static const _muted = Color(0xFF64748B);
 
-  // Color Palette
-  static const Color _bgColor = Color(0xFFF6F8FA);
-  static const Color _navyDark = Color(0xFF10243E);
-  static const Color _tealDark = Color(0xFF0E2F3D);
-  static const Color _greenPrimary = Color(0xFF16A34A);
-  static const Color _greenBright = Color(0xFF34D399);
-  static const Color _greenLightBg = Color(0xFFDCFCE7);
-  static const Color _blueLightBg = Color(0xFFE0ECFF);
-  static const Color _amberLightBg = Color(0xFFFEF3C7);
-  static const Color _redLightBg = Color(0xFFFEE2E2);
-  static const Color _textSecondary = Color(0xFF64748B);
+  int _selectedNav = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _bgColor,
+      backgroundColor: _background,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 90),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(),
-              const SizedBox(height: 14),
-              _buildQuickStatusRow(),
-              const SizedBox(height: 14),
-              _buildSearchBar(),
-              const SizedBox(height: 16),
-              _buildHeroCard(),
-              const SizedBox(height: 16),
-              _buildServicesGrid(),
-              const SizedBox(height: 16),
-              _buildAssistRow(),
-              const SizedBox(height: 22),
-              _buildSectionHeader('Active & Upcoming', 'Manage'),
-              const SizedBox(height: 10),
-              _buildActiveBookingCard(),
-              const SizedBox(height: 22),
-              _buildSectionHeader('Nearby Hubs', 'See all'),
-              const SizedBox(height: 10),
-              _buildFeaturedHubCard(),
-              const SizedBox(height: 12),
-              _buildCompactHubCard(),
-            ],
-          ),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+          children: [
+            _buildHeader(),
+            const SizedBox(height: 14),
+            _buildQuickStatus(),
+            const SizedBox(height: 14),
+            _buildSearchBar(),
+            const SizedBox(height: 16),
+            _buildHeroCard(),
+            const SizedBox(height: 16),
+            _buildServices(),
+            const SizedBox(height: 16),
+            _buildAssistRow(),
+            const SizedBox(height: 22),
+            _buildSectionHeader('Active & Upcoming', 'Manage'),
+            const SizedBox(height: 10),
+            _buildActiveBooking(),
+            const SizedBox(height: 22),
+            _buildSectionHeader('Nearby Hubs', 'See all'),
+            const SizedBox(height: 10),
+            _buildFeaturedHub(),
+            const SizedBox(height: 12),
+            _buildCompactHub(),
+          ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
-        backgroundColor: _tealDark,
+        onPressed: widget.onParkAi,
+        backgroundColor: _teal,
         shape: const CircleBorder(),
-        elevation: 4,
-        child: const Icon(Icons.auto_awesome, color: _greenBright, size: 24),
+        child: const Icon(Icons.auto_awesome, color: Color(0xFF34D399)),
       ),
-      bottomNavigationBar: _buildBottomNavBar(),
+      bottomNavigationBar: _buildBottomNavigation(),
     );
   }
 
   Widget _buildHeader() {
     return Row(
       children: [
-        Expanded(
+        const Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                children: const [
-                  Icon(Icons.location_on_outlined, size: 16, color: _greenPrimary),
+                children: [
+                  Icon(Icons.location_on_outlined, size: 16, color: _green),
                   SizedBox(width: 4),
                   Text(
-                    'Thrissur, Kerala',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF475569),
-                    ),
+                    'Thrissur, Kerala, India',
+                    style: TextStyle(color: _muted, fontSize: 13),
                   ),
-                  SizedBox(width: 2),
-                  Icon(Icons.keyboard_arrow_down, size: 16, color: _textSecondary),
                 ],
               ),
-              const SizedBox(height: 4),
-              const Text(
+              SizedBox(height: 4),
+              Text(
                 'Good Morning, Alex',
                 style: TextStyle(
+                  color: _navy,
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
-                  color: _navyDark,
-                  letterSpacing: -0.3,
                 ),
               ),
             ],
           ),
         ),
-        Stack(
-          children: [
-            Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: const Icon(Icons.notifications_none_rounded, color: _navyDark, size: 22),
-            ),
-            Positioned(
-              right: 10,
-              top: 10,
-              child: Container(
-                width: 8,
-                height: 8,
-                decoration: const BoxDecoration(
-                  color: _greenPrimary,
-                  shape: BoxShape.circle,
-                ),
-              ),
-            ),
-          ],
+        IconButton(
+          tooltip: 'Notifications',
+          onPressed: widget.onNotifications,
+          icon: const Icon(Icons.notifications_none_rounded, color: _navy),
         ),
-        const SizedBox(width: 10),
-        const CircleAvatar(
-          radius: 21,
-          backgroundColor: Color(0xFFCBD5E1),
-          backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=11'),
+        const SizedBox(width: 4),
+        IconButton(
+          tooltip: 'Profile',
+          onPressed: widget.onProfile,
+          style: IconButton.styleFrom(
+            backgroundColor: const Color(0xFFCBD5E1),
+            foregroundColor: _navy,
+            minimumSize: const Size(42, 42),
+          ),
+          icon: const Icon(Icons.person_outline),
         ),
       ],
     );
   }
 
-  Widget _buildQuickStatusRow() {
+  Widget _buildQuickStatus() {
     return Row(
       children: [
-        // Vehicle Number Selector
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.04),
-                blurRadius: 6,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          child: Row(
-            children: const [
-              CircleAvatar(radius: 4, backgroundColor: _greenPrimary),
-              SizedBox(width: 8),
-              Text(
-                'KL-08-BN-4021',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: _navyDark,
-                  letterSpacing: 0.4,
+        Expanded(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            decoration: _cardDecoration(),
+            child: const Row(
+              children: [
+                CircleAvatar(radius: 4, backgroundColor: _green),
+                SizedBox(width: 8),
+                Text(
+                  'KL-08-BN-4021',
+                  style: TextStyle(
+                    color: _navy,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-              SizedBox(width: 6),
-              Icon(Icons.keyboard_arrow_down, size: 16, color: _textSecondary),
-            ],
-          ),
-        ),
-        const Spacer(),
-        // Pass Chip
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-          decoration: BoxDecoration(
-            color: _blueLightBg,
-            borderRadius: BorderRadius.circular(20),
-          ),
-          child: Row(
-            children: const [
-              Icon(Icons.workspace_premium_outlined, size: 15, color: Color(0xFF1D4ED8)),
-              SizedBox(width: 5),
-              Text(
-                'Pass',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: _navyDark,
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         const SizedBox(width: 8),
-        // Wallet Chip
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
           decoration: BoxDecoration(
-            color: _greenLightBg,
+            color: const Color(0xFFE0ECFF),
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Row(
-            children: const [
-              Icon(Icons.account_balance_wallet_outlined, size: 15, color: _greenPrimary),
-              SizedBox(width: 5),
-              Text(
-                '₹450',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: Color(0xFF166534),
-                ),
-              ),
-            ],
+          child: const Text(
+            'Pass',
+            style: TextStyle(color: _navy, fontWeight: FontWeight.w700),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+          decoration: BoxDecoration(
+            color: const Color(0xFFDCFCE7),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: const Text(
+            '₹450',
+            style: TextStyle(
+              color: Color(0xFF166534),
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       ],
@@ -234,29 +199,26 @@ class _SmartParkingHomeScreenState extends State<SmartParkingHomeScreen> {
   }
 
   Widget _buildSearchBar() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: const [
-          Icon(Icons.search, color: _textSecondary, size: 20),
-          SizedBox(width: 10),
-          Text(
-            'Where are you parking today?',
-            style: TextStyle(fontSize: 14, color: _textSecondary),
-          ),
-        ],
+    return InkWell(
+      onTap: widget.onFindParking,
+      borderRadius: BorderRadius.circular(24),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: const Color(0xFFE2E8F0)),
+        ),
+        child: const Row(
+          children: [
+            Icon(Icons.search, color: _muted, size: 20),
+            SizedBox(width: 10),
+            Text(
+              'Where are you parking today?',
+              style: TextStyle(color: _muted, fontSize: 14),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -264,140 +226,49 @@ class _SmartParkingHomeScreenState extends State<SmartParkingHomeScreen> {
   Widget _buildHeroCard() {
     return Container(
       height: 215,
-      width: double.infinity,
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
+        color: _navy,
         borderRadius: BorderRadius.circular(22),
-        color: _navyDark,
-        boxShadow: [
-          BoxShadow(
-            color: _navyDark.withOpacity(0.18),
-            blurRadius: 16,
-            offset: const Offset(0, 8),
-          ),
-        ],
       ),
-      clipBehavior: Clip.antiAlias,
-      child: Stack(
-        fit: StackFit.expand,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Image.network(
-            'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=900&q=80',
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => Container(color: _navyDark),
-          ),
-          // Gradient overlay
           Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.black.withOpacity(0.18),
-                  _navyDark.withOpacity(0.85),
-                ],
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Text(
+              '84% Open • 42 spots',
+              style: TextStyle(
+                color: _navy,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.92),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Row(
-                        children: const [
-                          CircleAvatar(radius: 3.5, backgroundColor: _greenPrimary),
-                          SizedBox(width: 6),
-                          Text(
-                            '84% Open • 42 spots',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: _navyDark,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Spacer(),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: _navyDark.withOpacity(0.75),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: const Text(
-                        'Operator Live',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const Spacer(),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
-                          Text(
-                            'Swaraj Round Hub',
-                            style: TextStyle(
-                              fontSize: 21,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                            ),
-                          ),
-                          SizedBox(height: 3),
-                          Text(
-                            'Predict & reserve a bay in 10\nseconds',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Color(0xFFD1D5DB),
-                              height: 1.3,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
-                        foregroundColor: _navyDark,
-                        elevation: 0,
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: const [
-                          Text(
-                            'Explore',
-                            style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
-                          ),
-                          SizedBox(width: 4),
-                          Icon(Icons.arrow_forward, size: 15),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+          const Spacer(),
+          const Text(
+            'Swaraj Round Hub',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 21,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 3),
+          const Text(
+            'Predict & reserve a bay in 10 seconds',
+            style: TextStyle(color: Color(0xFFD1D5DB), fontSize: 12),
+          ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerRight,
+            child: FilledButton(
+              onPressed: widget.onExplore,
+              child: const Text('Explore'),
             ),
           ),
         ],
@@ -405,16 +276,27 @@ class _SmartParkingHomeScreenState extends State<SmartParkingHomeScreen> {
     );
   }
 
-  Widget _buildServicesGrid() {
+  Widget _buildServices() {
     final items = [
-      _ServiceItem('Parking', _greenLightBg, _greenPrimary, isParking: true),
-      _ServiceItem('Fuel & Care', _blueLightBg, const Color(0xFF1E3A8A), icon: Icons.local_car_wash_outlined),
-      _ServiceItem('Services', _amberLightBg, const Color(0xFFB45309), icon: Icons.local_gas_station_outlined),
-      _ServiceItem('Shops & Food', const Color(0xFFEDF2F7), _navyDark, icon: Icons.storefront_outlined),
-      _ServiceItem('Online Shop', _greenLightBg, _greenPrimary, icon: Icons.shopping_bag_outlined),
-      _ServiceItem('Road Assist', _blueLightBg, _navyDark, isSos: true),
+      (Icons.local_parking, 'Parking', const Color(0xFFDCFCE7)),
+      (
+        Icons.local_gas_station_outlined,
+        'Fuel & Care',
+        const Color(0xFFE0ECFF),
+      ),
+      (Icons.build_outlined, 'Services', const Color(0xFFFEF3C7)),
+      (Icons.storefront_outlined, 'Shops & Food', const Color(0xFFEDF2F7)),
+      (Icons.shopping_bag_outlined, 'Online Shop', const Color(0xFFDCFCE7)),
+      (Icons.call_outlined, 'Road Assist', const Color(0xFFE0ECFF)),
     ];
-
+    final callbacks = [
+      widget.onFacilityDetails,
+      widget.onPetrolStations,
+      widget.onNearbyServices,
+      widget.onShopsDining,
+      widget.onCarAccessories,
+      widget.onRoadAssistance,
+    ];
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -425,61 +307,37 @@ class _SmartParkingHomeScreenState extends State<SmartParkingHomeScreen> {
         crossAxisSpacing: 12,
         childAspectRatio: 1.05,
       ),
-      itemBuilder: (context, index) {
+      itemBuilder: (_, index) {
         final item = items[index];
-        return Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.03),
-                blurRadius: 8,
-                offset: const Offset(0, 3),
-              ),
-            ],
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: item.bgColor,
-                  borderRadius: BorderRadius.circular(14),
+        return InkWell(
+          onTap: callbacks[index],
+          borderRadius: BorderRadius.circular(18),
+          child: Container(
+            decoration: _cardDecoration(),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: item.$3,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(item.$1, color: _navy, size: 22),
                 ),
-                alignment: Alignment.center,
-                child: item.isParking
-                    ? const Text(
-                        'P',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          color: _navyDark,
-                        ),
-                      )
-                    : item.isSos
-                        ? const Text(
-                            'SOS',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w900,
-                              color: _navyDark,
-                            ),
-                          )
-                        : Icon(item.icon, color: item.iconColor, size: 22),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                item.label,
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF334155),
+                const SizedBox(height: 8),
+                Text(
+                  item.$2,
+                  style: const TextStyle(
+                    color: Color(0xFF334155),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -491,21 +349,19 @@ class _SmartParkingHomeScreenState extends State<SmartParkingHomeScreen> {
       children: [
         Expanded(
           child: _buildAssistCard(
-            iconBg: _tealDark,
             icon: Icons.auto_awesome,
-            iconColor: _greenBright,
             title: 'AI Chatbot',
             subtitle: 'Ask for slots',
+            onTap: widget.onParkAi,
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
           child: _buildAssistCard(
-            iconBg: _redLightBg,
             icon: Icons.call_outlined,
-            iconColor: const Color(0xFFDC2626),
             title: 'Helpline',
             subtitle: 'Breakdown call',
+            onTap: widget.onRoadAssistance,
           ),
         ),
       ],
@@ -513,42 +369,226 @@ class _SmartParkingHomeScreenState extends State<SmartParkingHomeScreen> {
   }
 
   Widget _buildAssistCard({
-    required Color iconBg,
     required IconData icon,
-    required Color iconColor,
     required String title,
     required String subtitle,
+    required VoidCallback? onTap,
   }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: _cardDecoration(),
+        child: Row(
+          children: [
+            CircleAvatar(
+              backgroundColor: _teal,
+              child: Icon(icon, color: const Color(0xFF34D399), size: 19),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      color: _navy,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(color: _muted, fontSize: 11),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSectionHeader(String title, String action) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            title,
+            style: const TextStyle(
+              color: _navy,
+              fontSize: 16,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+        TextButton(
+          onPressed: title == 'Nearby Hubs'
+              ? widget.onExplore
+              : widget.onBookings,
+          child: Text(action),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildActiveBooking() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
+      padding: const EdgeInsets.all(14),
+      decoration: _cardDecoration(),
+      child: Row(
+        children: [
+          const Icon(Icons.receipt_long_outlined, color: _navy),
+          const SizedBox(width: 12),
+          const Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Swaraj Round Smart Hub',
+                  style: TextStyle(color: _navy, fontWeight: FontWeight.w800),
+                ),
+                Text(
+                  'Today • 2:00 PM – 5:00 PM',
+                  style: TextStyle(color: _muted, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          FilledButton(
+            onPressed: widget.onBookings,
+            child: const Text('Manage'),
           ),
         ],
       ),
-      child: Row(
+    );
+  }
+
+  Widget _buildFeaturedHub() {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: _cardDecoration(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              color: iconBg,
-              shape: BoxShape.circle,
+          const Text(
+            'Thrissur Round Smart Hub',
+            style: TextStyle(
+              color: _navy,
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
             ),
-            child: Icon(icon, color: iconColor, size: 19),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(height: 4),
+          const Text(
+            '18 Free • ₹30/hr • 320 m',
+            style: TextStyle(color: _muted, fontSize: 12),
+          ),
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerRight,
+            child: FilledButton(
+              onPressed: widget.onFacilityDetails,
+              child: const Text('View Details'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCompactHub() {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: _cardDecoration(),
+      child: const Row(
+        children: [
+          Icon(Icons.ev_station_outlined, color: _navy),
+          SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize:
+                  'MG Road Smart Plaza',
+                  style: TextStyle(color: _navy, fontWeight: FontWeight.w800),
+                ),
+                Text(
+                  '14 Free • EV Charging • 510 m',
+                  style: TextStyle(color: _muted, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBottomNavigation() {
+    final items = [
+      (Icons.home_outlined, 'Home'),
+      (Icons.explore_outlined, 'Explore'),
+      (Icons.receipt_long_outlined, 'Bookings'),
+      (Icons.person_outline, 'Profile'),
+    ];
+    return Container(
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: List.generate(items.length, (index) {
+            final selected = index == _selectedNav;
+            return Expanded(
+              child: InkWell(
+                onTap: () {
+                  setState(() => _selectedNav = index);
+                  widget.onTabChanged?.call(index);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(items[index].$1, color: selected ? _green : _muted),
+                      const SizedBox(height: 2),
+                      Text(
+                        items[index].$2,
+                        style: TextStyle(
+                          color: selected ? _green : _muted,
+                          fontSize: 11,
+                          fontWeight: selected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }),
+        ),
+      ),
+    );
+  }
+
+  BoxDecoration _cardDecoration() {
+    return BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(18),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withValues(alpha: 0.04),
+          blurRadius: 8,
+          offset: const Offset(0, 3),
+        ),
+      ],
+    );
+  }
+}

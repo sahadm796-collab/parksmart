@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'common_page_widgets.dart';
 
 class SmartParkingPassUpdatedScreen extends StatelessWidget {
   final String passId;
@@ -8,6 +10,7 @@ class SmartParkingPassUpdatedScreen extends StatelessWidget {
   final String vehicle;
   final String remaining;
   final String newExitTime;
+  final ValueChanged<int>? onTabChanged;
 
   const SmartParkingPassUpdatedScreen({
     super.key,
@@ -18,6 +21,7 @@ class SmartParkingPassUpdatedScreen extends StatelessWidget {
     this.vehicle = 'KL-08-BN-4021',
     this.remaining = '01:42:18',
     this.newExitTime = '6:00 PM',
+    this.onTabChanged,
   });
 
   static const _navy = Color(0xFF0E253D);
@@ -125,7 +129,10 @@ class SmartParkingPassUpdatedScreen extends StatelessWidget {
                             const CircleAvatar(
                               radius: 23,
                               backgroundColor: Colors.white12,
-                              child: Icon(Icons.local_parking, color: Colors.white),
+                              child: Icon(
+                                Icons.local_parking,
+                                color: Colors.white,
+                              ),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -277,6 +284,10 @@ class SmartParkingPassUpdatedScreen extends StatelessWidget {
           ],
         ),
       ),
+      bottomNavigationBar: SharedBottomNav(
+        currentIndex: 2,
+        onTap: onTabChanged,
+      ),
     );
   }
 }
@@ -286,18 +297,17 @@ class _PassMeta extends StatelessWidget {
   final String value;
   final Color? valueColor;
 
-  const _PassMeta({
-    required this.label,
-    required this.value,
-    this.valueColor,
-  });
+  const _PassMeta({required this.label, required this.value, this.valueColor});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(color: Colors.white60, fontSize: 12)),
+        Text(
+          label,
+          style: const TextStyle(color: Colors.white60, fontSize: 12),
+        ),
         const SizedBox(height: 4),
         Text(
           value,

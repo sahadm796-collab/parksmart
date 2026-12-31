@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ParkingReceiptScreen extends StatelessWidget {
   final String receiptId;
@@ -23,7 +23,7 @@ class ParkingReceiptScreen extends StatelessWidget {
     super.key,
     this.receiptId = '#PS-RCP-8841',
     this.hubName = 'Lulu Mall Kochi — P2',
-    this.locationSubtitle = 'Edappally, Kochi • Slot B-12',
+    this.locationSubtitle = 'Edappally, Kochi, Kerala, India • Slot B-12',
     this.dateTime = 'Today, 2:00 – 5:00 PM',
     this.vehicle = 'KL-08-BN-4021',
     this.paymentMethod = 'UPI • Google Pay',
@@ -74,7 +74,8 @@ class ParkingReceiptScreen extends StatelessWidget {
                 ),
                 _CircleHeaderButton(
                   icon: Icons.qr_code_2,
-                  onTap: onOpenQrPass ??
+                  onTap:
+                      onOpenQrPass ??
                       () => _showSnack(context, 'Opening QR Pass...'),
                 ),
               ],
@@ -266,7 +267,8 @@ class ParkingReceiptScreen extends StatelessWidget {
 
             // Primary Action
             FilledButton.icon(
-              onPressed: onOpenQrPass ??
+              onPressed:
+                  onOpenQrPass ??
                   () => _showSnack(context, 'Opening QR Pass...'),
               icon: const Icon(Icons.qr_code_2, size: 20),
               label: const Text('Open QR Pass'),
@@ -290,7 +292,8 @@ class ParkingReceiptScreen extends StatelessWidget {
               children: [
                 Expanded(
                   child: FilledButton.icon(
-                    onPressed: onNavigate ??
+                    onPressed:
+                        onNavigate ??
                         () => _showSnack(context, 'Navigating to $hubName...'),
                     icon: const Icon(Icons.near_me_outlined, size: 18),
                     label: const Text('Navigate'),
@@ -312,8 +315,10 @@ class ParkingReceiptScreen extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: onBookAgain ??
-                        () => _showSnack(context, 'Booking again at $hubName...'),
+                    onPressed:
+                        onBookAgain ??
+                        () =>
+                            _showSnack(context, 'Booking again at $hubName...'),
                     icon: const Icon(Icons.refresh, size: 18),
                     label: const Text('Book Again'),
                     style: OutlinedButton.styleFrom(
@@ -337,7 +342,8 @@ class ParkingReceiptScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: onAiTap ?? () => _showSnack(context, 'Opening ParkSmart AI...'),
+        onPressed:
+            onAiTap ?? () => _showSnack(context, 'Opening ParkSmart AI...'),
         backgroundColor: _navy,
         foregroundColor: Colors.white,
         shape: const CircleBorder(),
@@ -465,8 +471,9 @@ class _ReceiptBottomNav extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(items.length, (i) {
           final active = i == currentIndex;
-          final color =
-              active ? const Color(0xFF0E253D) : const Color(0xFF5A6B7C);
+          final color = active
+              ? const Color(0xFF0E253D)
+              : const Color(0xFF5A6B7C);
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [

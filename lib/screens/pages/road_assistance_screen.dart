@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RoadAssistanceScreen extends StatefulWidget {
   const RoadAssistanceScreen({super.key});
@@ -21,11 +21,7 @@ class _RoadAssistanceScreenState extends State<RoadAssistanceScreen> {
       price: 349,
       icon: Icons.battery_charging_full,
     ),
-    _AssistanceOption(
-      title: 'Flat Tyre',
-      price: 399,
-      icon: Icons.tire_repair,
-    ),
+    _AssistanceOption(title: 'Flat Tyre', price: 399, icon: Icons.tire_repair),
     _AssistanceOption(
       title: 'Flatbed Tow',
       price: 1199,
@@ -119,7 +115,10 @@ class _RoadAssistanceScreenState extends State<RoadAssistanceScreen> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
                   decoration: BoxDecoration(
                     color: _mintBg,
                     borderRadius: BorderRadius.circular(20),
@@ -164,7 +163,7 @@ class _RoadAssistanceScreenState extends State<RoadAssistanceScreen> {
                             ),
                             SizedBox(height: 4),
                             Text(
-                              'Swaraj Round East, Thrissur',
+                              'Swaraj Round East, Thrissur, Kerala, India',
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 17,
@@ -198,11 +197,18 @@ class _RoadAssistanceScreenState extends State<RoadAssistanceScreen> {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.directions_car_outlined, color: Colors.white70, size: 18),
+                          Icon(
+                            Icons.directions_car_outlined,
+                            color: Colors.white70,
+                            size: 18,
+                          ),
                           SizedBox(width: 8),
                           Text(
                             'Hyundai Creta',
-                            style: TextStyle(color: Colors.white70, fontSize: 13.5),
+                            style: TextStyle(
+                              color: Colors.white70,
+                              fontSize: 13.5,
+                            ),
                           ),
                         ],
                       ),
@@ -246,12 +252,13 @@ class _RoadAssistanceScreenState extends State<RoadAssistanceScreen> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: _options.length,
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 12,
-                      crossAxisSpacing: 12,
-                      childAspectRatio: 1.02,
-                    ),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 12,
+                          childAspectRatio: 1.02,
+                        ),
                     itemBuilder: (context, index) {
                       final item = _options[index];
                       final isSelected = index == _selectedIndex;
@@ -308,7 +315,10 @@ class _RoadAssistanceScreenState extends State<RoadAssistanceScreen> {
                     onTap: _openDescribeDialog,
                     borderRadius: BorderRadius.circular(20),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 16,
+                      ),
                       decoration: BoxDecoration(
                         color: const Color(0xFFFAFBFD),
                         borderRadius: BorderRadius.circular(20),
@@ -316,7 +326,11 @@ class _RoadAssistanceScreenState extends State<RoadAssistanceScreen> {
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.build_outlined, color: _navy, size: 20),
+                          const Icon(
+                            Icons.build_outlined,
+                            color: _navy,
+                            size: 20,
+                          ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Text(
@@ -366,7 +380,10 @@ class _RoadAssistanceScreenState extends State<RoadAssistanceScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.white, width: 1.2),
                       borderRadius: BorderRadius.circular(6),
@@ -397,7 +414,9 @@ class _RoadAssistanceScreenState extends State<RoadAssistanceScreen> {
             OutlinedButton.icon(
               onPressed: () {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Dialing 24/7 Road Assistance Helpline...')),
+                  const SnackBar(
+                    content: Text('Dialing 24/7 Road Assistance Helpline...'),
+                  ),
                 );
               },
               icon: const Icon(Icons.phone_outlined, size: 19),
@@ -466,7 +485,9 @@ class _RoadBottomNav extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(items.length, (i) {
           final active = i == currentIndex;
-          final color = active ? const Color(0xFF0E253D) : const Color(0xFF5A6B7C);
+          final color = active
+              ? const Color(0xFF0E253D)
+              : const Color(0xFF5A6B7C);
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [

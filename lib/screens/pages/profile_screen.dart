@@ -1,7 +1,28 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({
+    super.key,
+    this.onTabChanged,
+    this.onNotifications,
+    this.onSupport,
+    this.onWallet,
+    this.onSavedCards,
+    this.onPasses,
+    this.onVehicles,
+    this.onCarCare,
+    this.onSignOut,
+  });
+
+  final ValueChanged<int>? onTabChanged;
+  final VoidCallback? onNotifications;
+  final VoidCallback? onSupport;
+  final VoidCallback? onWallet;
+  final VoidCallback? onSavedCards;
+  final VoidCallback? onPasses;
+  final VoidCallback? onVehicles;
+  final VoidCallback? onCarCare;
+  final VoidCallback? onSignOut;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -56,11 +77,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 _CircleActionButton(
                   icon: Icons.notifications_none_rounded,
-                  onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('No new notifications')),
-                    );
-                  },
+                  onTap:
+                      widget.onNotifications ??
+                      () => ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('No new notifications')),
+                      ),
                 ),
               ],
             ),
@@ -82,7 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ],
               ),
               child: InkWell(
-                onTap: () {},
+                onTap: widget.onPasses ?? () {},
                 borderRadius: BorderRadius.circular(18),
                 child: Row(
                   children: [
@@ -115,7 +136,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                           SizedBox(height: 3),
                           Text(
-                            'Thrissur, Kerala • Verified',
+                            'Thrissur, Kerala, India • Verified',
                             style: TextStyle(
                               fontSize: 12.5,
                               color: _mintText,
@@ -133,57 +154,67 @@ class _ProfileScreenState extends State<ProfileScreen> {
             const SizedBox(height: 14),
 
             // ParkSmart Wallet Card
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-              decoration: BoxDecoration(
-                color: _navy,
-                borderRadius: BorderRadius.circular(24),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'PARKSMART WALLET',
+            InkWell(
+              onTap: widget.onWallet,
+              borderRadius: BorderRadius.circular(24),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 18,
+                ),
+                decoration: BoxDecoration(
+                  color: _navy,
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'PARKSMART WALLET',
+                          style: TextStyle(
+                            color: Colors.white60,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          '₹${_walletBalance.toStringAsFixed(2)}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 28,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ],
+                    ),
+                    FilledButton(
+                      onPressed: () => _topUpWallet(200),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: _green,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 12,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(22),
+                        ),
+                      ),
+                      child: const Text(
+                        '+ ₹200',
                         style: TextStyle(
-                          color: Colors.white60,
-                          fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 0.8,
+                          fontSize: 14,
                         ),
                       ),
-                      const SizedBox(height: 6),
-                      Text(
-                        '₹${_walletBalance.toStringAsFixed(2)}',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 28,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ],
-                  ),
-                  FilledButton(
-                    onPressed: () => _topUpWallet(200),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: _green,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 18,
-                        vertical: 12,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(22),
-                      ),
                     ),
-                    child: const Text(
-                      '+ ₹200',
-                      style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             const SizedBox(height: 20),
@@ -201,11 +232,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                 ),
                 TextButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Add Vehicle flow opened')),
-                    );
-                  },
+                  onPressed:
+                      widget.onVehicles ??
+                      () => ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Add Vehicle flow opened'),
+                        ),
+                      ),
                   child: const Text(
                     '+ Add Vehicle',
                     style: TextStyle(
@@ -224,7 +257,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               plate: 'KL-08-BN-4021',
               icon: Icons.directions_car,
               badgeText: _defaultVehicleIndex == 0 ? 'Default' : 'Set Default',
-              badgeBg: _defaultVehicleIndex == 0 ? _mintBg : const Color(0xFFF0F4F8),
+              badgeBg: _defaultVehicleIndex == 0
+                  ? _mintBg
+                  : const Color(0xFFF0F4F8),
               badgeColor: _defaultVehicleIndex == 0 ? _mintText : _slate,
               onTap: () => setState(() => _defaultVehicleIndex = 0),
             ),
@@ -260,34 +295,63 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         fontSize: 13,
                       ),
                     ),
-                    onTap: () {},
+                    onTap: widget.onPasses ?? () {},
                   ),
-                  const Divider(height: 1, indent: 56, endIndent: 16, color: _border),
+                  const Divider(
+                    height: 1,
+                    indent: 56,
+                    endIndent: 16,
+                    color: _border,
+                  ),
                   _ProfileRow(
                     icon: Icons.credit_card_outlined,
                     title: 'UPI & Saved Cards',
                     trailing: const Icon(Icons.chevron_right, color: _slate),
-                    onTap: () {},
+                    onTap: widget.onSavedCards ?? () {},
                   ),
-                  const Divider(height: 1, indent: 56, endIndent: 16, color: _border),
+                  const Divider(
+                    height: 1,
+                    indent: 56,
+                    endIndent: 16,
+                    color: _border,
+                  ),
                   _ProfileRow(
                     icon: Icons.support_agent_outlined,
                     title: '24/7 Help & Roadside Support',
                     trailing: const Icon(Icons.chevron_right, color: _slate),
-                    onTap: () {},
+                    onTap: widget.onSupport ?? () {},
                   ),
-                  const Divider(height: 1, indent: 56, endIndent: 16, color: _border),
+                  const Divider(
+                    height: 1,
+                    indent: 56,
+                    endIndent: 16,
+                    color: _border,
+                  ),
+                  _ProfileRow(
+                    icon: Icons.local_car_wash_outlined,
+                    title: 'Car Care Orders',
+                    trailing: const Icon(Icons.chevron_right, color: _slate),
+                    onTap: widget.onCarCare ?? () {},
+                  ),
+                  const Divider(
+                    height: 1,
+                    indent: 56,
+                    endIndent: 16,
+                    color: _border,
+                  ),
                   _ProfileRow(
                     icon: Icons.logout,
                     title: 'Sign Out',
                     iconColor: _danger,
                     titleColor: _danger,
                     trailing: const SizedBox.shrink(),
-                    onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Signed out')),
-                      );
-                    },
+                    onTap:
+                        widget.onSignOut ??
+                        () {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Signed out')),
+                          );
+                        },
                   ),
                 ],
               ),
@@ -295,7 +359,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: const _ProfileBottomNav(currentIndex: 3),
+      bottomNavigationBar: _ProfileBottomNav(
+        currentIndex: 3,
+        onTap: widget.onTabChanged,
+      ),
     );
   }
 }
@@ -464,7 +531,9 @@ class _ProfileRow extends StatelessWidget {
 
 class _ProfileBottomNav extends StatelessWidget {
   final int currentIndex;
-  const _ProfileBottomNav({required this.currentIndex});
+  final ValueChanged<int>? onTap;
+
+  const _ProfileBottomNav({required this.currentIndex, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -485,21 +554,28 @@ class _ProfileBottomNav extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(items.length, (i) {
           final active = i == currentIndex;
-          final color = active ? const Color(0xFF0E253D) : const Color(0xFF5A6B7C);
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(items[i].$1, size: 22, color: color),
-              const SizedBox(height: 3),
-              Text(
-                items[i].$2,
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-                  color: color,
-                ),
+          final color = active
+              ? const Color(0xFF0E253D)
+              : const Color(0xFF5A6B7C);
+          return Expanded(
+            child: InkWell(
+              onTap: onTap == null ? null : () => onTap!(i),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(items[i].$1, size: 22, color: color),
+                  const SizedBox(height: 3),
+                  Text(
+                    items[i].$2,
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+                      color: color,
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           );
         }),
       ),

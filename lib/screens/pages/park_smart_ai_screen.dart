@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ParkSmartAiScreen extends StatefulWidget {
   const ParkSmartAiScreen({super.key});
@@ -9,7 +9,6 @@ class ParkSmartAiScreen extends StatefulWidget {
 
 class _ParkSmartAiScreenState extends State<ParkSmartAiScreen> {
   static const _navy = Color(0xFF0E253D);
-  static const _slate = Color(0xFF5A6B7C);
   static const _mint = Color(0xFF138A52);
   static const _border = Color(0xFFE4ECF2);
   static const _softCard = Color(0xFFF0F4F8);
@@ -103,7 +102,7 @@ class _ParkSmartAiScreenState extends State<ParkSmartAiScreen> {
                         ),
                         SizedBox(height: 2),
                         Text(
-                          'Online • Thrissur, Kerala',
+                          'Online • Thrissur, Kerala, India',
                           style: TextStyle(
                             fontSize: 11.5,
                             color: _mint,
@@ -124,7 +123,7 @@ class _ParkSmartAiScreenState extends State<ParkSmartAiScreen> {
               child: ListView.separated(
                 padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
                 itemCount: _messages.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 14),
+                separatorBuilder: (_, _) => const SizedBox(height: 14),
                 itemBuilder: (context, index) {
                   final entry = _messages[index];
                   switch (entry.type) {
@@ -136,7 +135,9 @@ class _ParkSmartAiScreenState extends State<ParkSmartAiScreen> {
                         baysText: entry.baysText!,
                         onBook: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Booking ${entry.hubName}...')),
+                            SnackBar(
+                              content: Text('Booking ${entry.hubName}...'),
+                            ),
                           );
                         },
                       );
@@ -144,7 +145,9 @@ class _ParkSmartAiScreenState extends State<ParkSmartAiScreen> {
                       return _ServicesBubble(
                         onOpenServices: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Opening Nearby Services...')),
+                            const SnackBar(
+                              content: Text('Opening Nearby Services...'),
+                            ),
                           );
                         },
                       );
@@ -162,7 +165,7 @@ class _ParkSmartAiScreenState extends State<ParkSmartAiScreen> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: _quickChips.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
                   final label = _quickChips[index];
                   return OutlinedButton(
@@ -209,7 +212,10 @@ class _ParkSmartAiScreenState extends State<ParkSmartAiScreen> {
                         onSubmitted: _sendMessage,
                         decoration: const InputDecoration(
                           hintText: 'Ask about parking, EV, or routes...',
-                          hintStyle: TextStyle(color: Color(0xFF9AA8B6), fontSize: 14),
+                          hintStyle: TextStyle(
+                            color: Color(0xFF9AA8B6),
+                            fontSize: 14,
+                          ),
                           border: InputBorder.none,
                         ),
                       ),
@@ -226,7 +232,11 @@ class _ParkSmartAiScreenState extends State<ParkSmartAiScreen> {
                         color: _navy,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.arrow_upward, color: Colors.white, size: 20),
+                      child: const Icon(
+                        Icons.arrow_upward,
+                        color: Colors.white,
+                        size: 20,
+                      ),
                     ),
                   ),
                 ],
@@ -249,24 +259,24 @@ class _ChatEntry {
   final String? baysText;
 
   const _ChatEntry.user(this.text)
-      : type = _EntryType.user,
-        hubName = null,
-        baysText = null;
+    : type = _EntryType.user,
+      hubName = null,
+      baysText = null;
 
   const _ChatEntry.aiForecast({required this.hubName, required this.baysText})
-      : type = _EntryType.aiForecast,
-        text = null;
+    : type = _EntryType.aiForecast,
+      text = null;
 
   const _ChatEntry.aiServices()
-      : type = _EntryType.aiServices,
-        text = null,
-        hubName = null,
-        baysText = null;
+    : type = _EntryType.aiServices,
+      text = null,
+      hubName = null,
+      baysText = null;
 
   const _ChatEntry.aiSimple(this.text)
-      : type = _EntryType.aiSimple,
-        hubName = null,
-        baysText = null;
+    : type = _EntryType.aiSimple,
+      hubName = null,
+      baysText = null;
 }
 
 class _UserBubble extends StatelessWidget {
@@ -291,7 +301,11 @@ class _UserBubble extends StatelessWidget {
         ),
         child: Text(
           text,
-          style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.38),
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 14,
+            height: 1.38,
+          ),
         ),
       ),
     );
@@ -349,14 +363,21 @@ class _ForecastBubble extends StatelessWidget {
             const SizedBox(height: 12),
             RichText(
               text: const TextSpan(
-                style: TextStyle(color: Color(0xFF5A6B7C), fontSize: 13, height: 1.38),
+                style: TextStyle(
+                  color: Color(0xFF5A6B7C),
+                  fontSize: 13,
+                  height: 1.38,
+                ),
                 children: [
                   TextSpan(text: 'If you want a quieter, cheaper option, '),
                   TextSpan(
                     text: 'Sakthan Stand Plaza ',
                     style: TextStyle(fontWeight: FontWeight.w700, color: navy),
                   ),
-                  TextSpan(text: 'is ₹20/hr (saves ₹10/hr) and stays open all evening.'),
+                  TextSpan(
+                    text:
+                        'is ₹20/hr (saves ₹10/hr) and stays open all evening.',
+                  ),
                 ],
               ),
             ),
@@ -411,7 +432,10 @@ class _ForecastBubble extends StatelessWidget {
                     style: FilledButton.styleFrom(
                       backgroundColor: navy,
                       foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
@@ -507,7 +531,11 @@ class _SimpleAiBubble extends StatelessWidget {
         ),
         child: Text(
           text,
-          style: const TextStyle(color: Color(0xFF0E253D), fontSize: 13.5, height: 1.38),
+          style: const TextStyle(
+            color: Color(0xFF0E253D),
+            fontSize: 13.5,
+            height: 1.38,
+          ),
         ),
       ),
     );
@@ -537,7 +565,9 @@ class _AiBottomNav extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(items.length, (i) {
           final active = i == currentIndex;
-          final color = active ? const Color(0xFF0E253D) : const Color(0xFF5A6B7C);
+          final color = active
+              ? const Color(0xFF0E253D)
+              : const Color(0xFF5A6B7C);
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [

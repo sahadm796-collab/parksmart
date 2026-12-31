@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MarketplaceScreen extends StatefulWidget {
   const MarketplaceScreen({super.key});
@@ -120,8 +120,10 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
     final featured = _products.firstWhere((p) => p.featured);
     final gridItems = _products.where((p) {
       if (p.featured && query.isEmpty && activeCategory == 'All') return false;
-      final matchesCat = activeCategory == 'All' || p.category == activeCategory;
-      final matchesQuery = query.isEmpty ||
+      final matchesCat =
+          activeCategory == 'All' || p.category == activeCategory;
+      final matchesQuery =
+          query.isEmpty ||
           p.name.toLowerCase().contains(query) ||
           p.category.toLowerCase().contains(query);
       return matchesCat && matchesQuery;
@@ -231,7 +233,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: _categories.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
                   final label = _categories[index];
                   final selected = index == _selectedCategoryIndex;
@@ -339,7 +341,9 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
                                   _cartCounts[featured.name] != null
                                       ? '+ Add (${_cartCounts[featured.name]})'
                                       : '+ Add',
-                                  style: const TextStyle(fontWeight: FontWeight.w700),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                               ),
                             ],
@@ -517,7 +521,9 @@ class _MarketplaceBottomNav extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(items.length, (i) {
           final active = i == currentIndex;
-          final color = active ? const Color(0xFF0E253D) : const Color(0xFF5A6B7C);
+          final color = active
+              ? const Color(0xFF0E253D)
+              : const Color(0xFF5A6B7C);
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [

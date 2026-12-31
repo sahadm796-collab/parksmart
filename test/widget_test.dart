@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:park_smart/main.dart';
-import 'package:park_smart/screens/pages/parksmart_map_screen.dart';
+import 'package:park_smart/screens/pages/explore_parking_screen.dart';
 
 void main() {
   Future<void> openHome(WidgetTester tester) async {
@@ -15,7 +15,7 @@ void main() {
 
   testWidgets('sign in opens the home screen', (tester) async {
     await openHome(tester);
-    expect(find.text('Good Morning, Alex!'), findsOneWidget);
+    expect(find.text('Good Morning, Alex'), findsOneWidget);
   });
 
   testWidgets('profile navigation opens profile', (tester) async {
@@ -31,17 +31,17 @@ void main() {
     await tester.ensureVisible(find.text('Explore').last);
     await tester.tap(find.text('Explore').last);
     await tester.pumpAndSettle();
-    expect(find.text('Search & Explore'), findsOneWidget);
+    expect(find.text('Thrissur Round'), findsOneWidget);
   });
 
   testWidgets('parking action opens map', (tester) async {
     await openHome(tester);
-    final parkingLabel = find.text('Find Parking').last;
+    final parkingLabel = find.text('Where are you parking today?').last;
     await tester.ensureVisible(parkingLabel);
     await tester.pumpAndSettle();
     await tester.tap(parkingLabel, warnIfMissed: false);
     await tester.pumpAndSettle();
     await tester.pumpAndSettle();
-    expect(find.byType(ParkSmartMapScreen), findsOneWidget);
+    expect(find.byType(ExploreParkingScreen), findsOneWidget);
   });
 }

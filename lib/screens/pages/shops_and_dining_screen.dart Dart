@@ -22,7 +22,7 @@ class _ShopsAndDiningScreenState extends State<ShopsAndDiningScreen> {
     _FeaturedPlace(
       category: 'Shops',
       title: 'Sobha City Mall & Retail',
-      subtitle: 'Puzhakkal, Thrissur • 2.4 km • ★ 4.7',
+      subtitle: 'Puzhakkal, Thrissur, Kerala, India • 2.4 km • ★ 4.7',
       statusText: '48 parking bays',
       statusColor: _green,
       topRightBadge: 'Mall',

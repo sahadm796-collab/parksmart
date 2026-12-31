@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 typedef TabChangedCallback = void Function(int index);
 
@@ -136,7 +136,7 @@ class _FacilityDetailsScreenState extends State<FacilityDetailsScreen> {
           ),
           const SizedBox(height: 4),
           const Text(
-            'Swaraj Round East, Thrissur, Kerala 680001\nOpen 24 Hours',
+            'Swaraj Round East, Thrissur, Kerala 680001, India\nOpen 24 Hours',
             style: TextStyle(color: _muted, fontSize: 12, height: 1.35),
           ),
           const SizedBox(height: 12),

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ExtendTimeScreen extends StatefulWidget {
   const ExtendTimeScreen({super.key});
@@ -48,7 +48,10 @@ class _ExtendTimeScreenState extends State<ExtendTimeScreen> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
                   decoration: BoxDecoration(
                     color: _mintBg,
                     borderRadius: BorderRadius.circular(10),
@@ -99,7 +102,10 @@ class _ExtendTimeScreenState extends State<ExtendTimeScreen> {
                             SizedBox(height: 2),
                             Text(
                               'Swaraj Round East • Level P1',
-                              style: TextStyle(color: Colors.white70, fontSize: 12),
+                              style: TextStyle(
+                                color: Colors.white70,
+                                fontSize: 12,
+                              ),
                             ),
                           ],
                         ),
@@ -168,22 +174,26 @@ class _ExtendTimeScreenState extends State<ExtendTimeScreen> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: _options.length,
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 10,
-                      crossAxisSpacing: 10,
-                      childAspectRatio: 2.35,
-                    ),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisSpacing: 10,
+                          crossAxisSpacing: 10,
+                          childAspectRatio: 2.35,
+                        ),
                     itemBuilder: (context, index) {
                       final option = _options[index];
                       final isSelected = index == _selectedOptionIndex;
                       return InkWell(
-                        onTap: () => setState(() => _selectedOptionIndex = index),
+                        onTap: () =>
+                            setState(() => _selectedOptionIndex = index),
                         borderRadius: BorderRadius.circular(18),
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 14),
                           decoration: BoxDecoration(
-                            color: isSelected ? const Color(0xFFF3F8FC) : const Color(0xFFF9FBFD),
+                            color: isSelected
+                                ? const Color(0xFFF3F8FC)
+                                : const Color(0xFFF9FBFD),
                             borderRadius: BorderRadius.circular(18),
                             border: Border.all(
                               color: isSelected ? _navy : _border,
@@ -262,7 +272,9 @@ class _ExtendTimeScreenState extends State<ExtendTimeScreen> {
               onPressed: () {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Paid ₹${selected.price} & extended ${selected.label}'),
+                    content: Text(
+                      'Paid ₹${selected.price} & extended ${selected.label}',
+                    ),
                   ),
                 );
               },
@@ -315,11 +327,18 @@ class _ExitTimeCol extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(color: Colors.white60, fontSize: 12)),
+        Text(
+          label,
+          style: const TextStyle(color: Colors.white60, fontSize: 12),
+        ),
         const SizedBox(height: 4),
         Text(
           time,
-          style: TextStyle(color: color, fontSize: 18, fontWeight: FontWeight.w800),
+          style: TextStyle(
+            color: color,
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+          ),
         ),
       ],
     );
@@ -374,10 +393,7 @@ class _PaymentTile extends StatelessWidget {
               height: 20,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: navy,
-                  width: selected ? 6 : 1.5,
-                ),
+                border: Border.all(color: navy, width: selected ? 6 : 1.5),
               ),
             ),
           ],

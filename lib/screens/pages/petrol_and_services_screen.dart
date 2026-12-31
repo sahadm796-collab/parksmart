@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PetrolAndServicesScreen extends StatefulWidget {
   const PetrolAndServicesScreen({
@@ -831,7 +831,35 @@ class _PetrolBottomNav extends StatelessWidget {
               : const Color(0xFF5A6B7C);
           return Expanded(
             child: InkWell(
-              onTap: onTap == null ? null : () => onTap!(i),
+              onTap: () {
+                if (onTap != null) {
+                  onTap!(i);
+                  return;
+                }
+                const destinations = [
+                  '/home',
+                  '/explore',
+                  '/activity',
+                  '/profile',
+                ];
+                final destination = destinations[i];
+                if (destination == ModalRoute.of(context)?.settings.name) {
+                  return;
+                }
+                if (destination == '/home') {
+                  Navigator.of(context, rootNavigator: true).popUntil(
+                    (route) => route.settings.name == '/home' || route.isFirst,
+                  );
+                  return;
+                }
+                Navigator.of(
+                  context,
+                  rootNavigator: true,
+                ).pushNamedAndRemoveUntil(
+                  destination,
+                  (route) => route.settings.name == '/home' || route.isFirst,
+                );
+              },
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
