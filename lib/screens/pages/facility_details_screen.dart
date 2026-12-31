@@ -1,230 +1,124 @@
-// File: lib/screens/facility_details_screen.dart
-
 import 'package:flutter/material.dart';
 
+typedef TabChangedCallback = void Function(int index);
+
 class FacilityDetailsScreen extends StatefulWidget {
-  const FacilityDetailsScreen({super.key});
+  const FacilityDetailsScreen({super.key, this.onBookNow, this.onTabChanged});
+
+  final VoidCallback? onBookNow;
+  final TabChangedCallback? onTabChanged;
 
   @override
   State<FacilityDetailsScreen> createState() => _FacilityDetailsScreenState();
 }
 
-enum _SpotStatus { available, occupied, reserved, picked }
-
 class _FacilityDetailsScreenState extends State<FacilityDetailsScreen> {
-  int _selectedVehicleIndex = 0;
-  int _selectedFloorIndex = 0;
-  int _selectedDurationIndex = 2; // 3h
-  int _selectedNavIndex = 1; // Explore
-  String _selectedSlotId = 'A-04';
+  static const _background = Color(0xFFF6F8FA);
+  static const _navy = Color(0xFF10243E);
+  static const _teal = Color(0xFF0E2F3D);
+  static const _green = Color(0xFF16A34A);
+  static const _muted = Color(0xFF64748B);
 
-  // Palette (consistent with Home & Explore screens)
-  static const Color _bgColor = Color(0xFFF6F8FA);
-  static const Color _navyDark = Color(0xFF10243E);
-  static const Color _tealDark = Color(0xFF0E2F3D);
-  static const Color _greenPrimary = Color(0xFF16A34A);
-  static const Color _greenLightBg = Color(0xFFDCFCE7);
-  static const Color _redPrimary = Color(0xFFEF4444);
-  static const Color _redLightBg = Color(0xFFFEE2E2);
-  static const Color _reservedBlue = Color(0xFF93C5FD);
-  static const Color _reservedBg = Color(0xFFEFF6FF);
-  static const Color _textSecondary = Color(0xFF64748B);
+  int _selectedVehicle = 0;
+  int _selectedFloor = 0;
+  int _selectedDuration = 2;
+  int _selectedSpot = 3;
+  int _selectedTab = 1;
 
-  final List<_VehicleRate> _vehicleRates = const [
-    _VehicleRate('Car', '₹30', 30, Icons.directions_car_outlined),
-    _VehicleRate('Bike', '₹10', 10, Icons.two_wheeler_outlined),
-    _VehicleRate('SUV', '₹40', 40, Icons.airport_shuttle_outlined),
-    _VehicleRate('EV', '₹35', 35, Icons.ev_station_outlined),
+  final _vehicles = const [
+    (label: 'Car', rate: 30, icon: Icons.directions_car_outlined),
+    (label: 'Bike', rate: 10, icon: Icons.two_wheeler_outlined),
+    (label: 'SUV', rate: 40, icon: Icons.airport_shuttle_outlined),
+    (label: 'EV', rate: 35, icon: Icons.ev_station_outlined),
   ];
 
-  final List<String> _floors = const [
-    'P1 Covered (10)',
-    'P2 EV (6)',
-    'Roof (2)',
+  final _durations = const [
+    (label: '1h', hours: 1),
+    (label: '2h', hours: 2),
+    (label: '3h', hours: 3),
+    (label: 'Day', hours: 8),
   ];
 
-  final List<_DurationOption> _durations = const [
-    _DurationOption('1h', 1),
-    _DurationOption('2h', 2),
-    _DurationOption('3h', 3),
-    _DurationOption('Day', 8),
+  final _spots = const [
+    ('A-01', false),
+    ('A-02', true),
+    ('A-03', false),
+    ('A-04', true),
+    ('B-01', true),
+    ('B-02', false),
+    ('B-03', true),
+    ('B-04', true),
   ];
 
-  final List<_ParkingSpot> _spots = const [
-    // Row A
-    _ParkingSpot('A-01', '', _SpotStatus.occupied, showCarIcon: true),
-    _ParkingSpot('A-02', 'Free', _SpotStatus.available),
-    _ParkingSpot('A-03', 'Rsrv', _SpotStatus.reserved),
-    _ParkingSpot('A-04', 'Picked', _SpotStatus.picked),
-    // Row B
-    _ParkingSpot('B-01', 'EV', _SpotStatus.available),
-    _ParkingSpot('B-02', '', _SpotStatus.occupied, showCarIcon: true),
-    _ParkingSpot('B-03', 'EV', _SpotStatus.available),
-    _ParkingSpot('B-04', 'Wide', _SpotStatus.available),
-    // Row C
-    _ParkingSpot('C-01', 'Rsrv', _SpotStatus.reserved),
-    _ParkingSpot('C-02', 'Free', _SpotStatus.available),
-    _ParkingSpot('C-03', '', _SpotStatus.occupied, showCarIcon: true),
-    _ParkingSpot('C-04', 'Free', _SpotStatus.available),
-  ];
-
-  int get _totalPrice {
-    final rate = _vehicleRates[_selectedVehicleIndex].hourlyRate;
-    final multiplier = _durations[_selectedDurationIndex].multiplier;
-    return rate * multiplier;
-  }
-
-  String get _floorSummaryLabel {
-    switch (_selectedFloorIndex) {
-      case 1:
-        return 'Level P2';
-      case 2:
-        return 'Roof Deck';
-      default:
-        return 'Level P1';
-    }
-  }
+  int get _total =>
+      _vehicles[_selectedVehicle].rate * _durations[_selectedDuration].hours;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _bgColor,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildTopBar(),
-              const SizedBox(height: 14),
-              _buildFacilityHeaderCard(),
-              const SizedBox(height: 16),
-              _buildSpotFinderCard(),
-            ],
-          ),
+      backgroundColor: _background,
+      appBar: AppBar(
+        backgroundColor: _background,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          tooltip: 'Back',
+          onPressed: () => Navigator.of(context).maybePop(),
+          icon: const Icon(Icons.chevron_left, color: _navy),
         ),
+        title: const Text(
+          'Facility Details',
+          style: TextStyle(color: _navy, fontWeight: FontWeight.w800),
+        ),
+        centerTitle: true,
       ),
-      floatingActionButton: Padding(
-        padding: const EdgeInsets.only(bottom: 74),
-        child: FloatingActionButton(
-          onPressed: () {},
-          backgroundColor: _tealDark,
-          shape: const CircleBorder(),
-          elevation: 4,
-          child: const Icon(Icons.auto_awesome, color: Color(0xFF34D399), size: 22),
+      body: SafeArea(
+        top: false,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          children: [
+            _facilityCard(),
+            const SizedBox(height: 16),
+            _spotFinderCard(),
+          ],
         ),
       ),
       bottomNavigationBar: Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildBookingBar(),
-          _buildBottomNavBar(),
-        ],
+        children: [_bookingBar(), _bottomNavigation()],
       ),
     );
   }
 
-  Widget _buildTopBar() {
-    return Row(
-      children: [
-        GestureDetector(
-          onTap: () => Navigator.maybePop(context),
-          child: Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: const Icon(Icons.chevron_left, color: _navyDark, size: 24),
-          ),
-        ),
-        const Spacer(),
-        const Text(
-          'Facility Details',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            color: _navyDark,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildFacilityHeaderCard() {
+  Widget _facilityCard() {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+      decoration: _cardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(18),
             child: SizedBox(
-              height: 175,
+              height: 170,
               width: double.infinity,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
                   Image.network(
-                    'https://images.unsplash.com/photo-1590674899484-d5640e854abe?auto=format&fit=crop&w=900&q=80',
+                    'https://images.unsplash.com/photo-1590674899484-d5640e854abe'
+                    '?auto=format&fit=crop&w=900&q=80',
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => Container(color: const Color(0xFFCBD5E1)),
+                    errorBuilder: (_, _, _) =>
+                        Container(color: const Color(0xFFCBD5E1)),
                   ),
                   Positioned(
                     left: 12,
                     top: 12,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: _greenLightBg.withOpacity(0.96),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: const Text(
-                        '18 / 60 Free',
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w700,
-                          color: Color(0xFF166534),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    right: 12,
-                    top: 12,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-                      decoration: BoxDecoration(
-                        color: _navyDark.withOpacity(0.86),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Text(
-                        '${_vehicleRates[_selectedVehicleIndex].priceLabel}/hr',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
+                    child: _badge(
+                      '18 / 60 Free',
+                      const Color(0xFFDCFCE7),
+                      const Color(0xFF166534),
                     ),
                   ),
                 ],
@@ -235,28 +129,24 @@ class _FacilityDetailsScreenState extends State<FacilityDetailsScreen> {
           const Text(
             'Thrissur Round Smart Hub',
             style: TextStyle(
+              color: _navy,
               fontSize: 19,
               fontWeight: FontWeight.w800,
-              color: _navyDark,
             ),
           ),
           const SizedBox(height: 4),
           const Text(
-            'Swaraj Round East, Thrissur, Kerala 680001 • Open\n24 Hours',
-            style: TextStyle(
-              fontSize: 12,
-              color: _textSecondary,
-              height: 1.35,
-            ),
+            'Swaraj Round East, Thrissur, Kerala 680001\nOpen 24 Hours',
+            style: TextStyle(color: _muted, fontSize: 12, height: 1.35),
           ),
           const SizedBox(height: 12),
-          Wrap(
+          const Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: const [
-              _AmenityChip(icon: Icons.ev_station_outlined, label: 'EV Charging'),
-              _AmenityChip(icon: Icons.videocam_outlined, label: '24/7 CCTV'),
-              _AmenityChip(icon: Icons.roofing_outlined, label: 'Covered'),
+            children: [
+              _Amenity(icon: Icons.ev_station_outlined, label: 'EV Charging'),
+              _Amenity(icon: Icons.videocam_outlined, label: '24/7 CCTV'),
+              _Amenity(icon: Icons.roofing_outlined, label: 'Covered'),
             ],
           ),
         ],
@@ -264,89 +154,99 @@ class _FacilityDetailsScreenState extends State<FacilityDetailsScreen> {
     );
   }
 
-  Widget _buildSpotFinderCard() {
+  Widget _spotFinderCard() {
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+      decoration: _cardDecoration(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              const Expanded(
-                child: Text(
-                  'Interactive Spot Finder',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: _navyDark,
-                  ),
-                ),
-              ),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: _greenLightBg,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Text(
-                  'Live',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF166534),
-                  ),
-                ),
-              ),
+          const Text(
+            'Interactive Spot Finder',
+            style: TextStyle(
+              color: _navy,
+              fontSize: 16,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 12),
+          _vehicleSelector(),
+          const SizedBox(height: 14),
+          _floorSelector(),
+          const SizedBox(height: 14),
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            children: const [
+              _Legend(color: _green, label: 'Available'),
+              _Legend(color: Colors.red, label: 'Occupied'),
+              _Legend(color: Color(0xFF93C5FD), label: 'Reserved'),
+              _Legend(color: _navy, label: 'Picked'),
             ],
           ),
-          const SizedBox(height: 3),
-          const Text(
-            'AI Forecast: 84% open now • Fills by 5:30 PM',
-            style: TextStyle(fontSize: 11.5, color: _textSecondary),
-          ),
-          const SizedBox(height: 14),
-          _buildVehicleRateSelector(),
-          const SizedBox(height: 14),
-          _buildFloorTabs(),
-          const SizedBox(height: 14),
-          _buildLegendRow(),
           const SizedBox(height: 12),
-          _buildSpotGridContainer(),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: _spots.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 4,
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
+              childAspectRatio: 1.15,
+            ),
+            itemBuilder: (_, index) => _spotTile(index),
+          ),
           const SizedBox(height: 16),
-          _buildDurationRow(),
+          const Text(
+            'Duration',
+            style: TextStyle(color: _navy, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: List.generate(_durations.length, (index) {
+              final selected = index == _selectedDuration;
+              return Expanded(
+                child: Padding(
+                  padding: EdgeInsets.only(right: index == 3 ? 0 : 6),
+                  child: ChoiceChip(
+                    label: Text(_durations[index].label),
+                    selected: selected,
+                    onSelected: (_) =>
+                        setState(() => _selectedDuration = index),
+                    selectedColor: _navy,
+                    labelStyle: TextStyle(
+                      color: selected ? Colors.white : _navy,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              );
+            }),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildVehicleRateSelector() {
+  Widget _vehicleSelector() {
     return Row(
-      children: List.generate(_vehicleRates.length, (index) {
-        final item = _vehicleRates[index];
-        final isSelected = _selectedVehicleIndex == index;
+      children: List.generate(_vehicles.length, (index) {
+        final selected = index == _selectedVehicle;
+        final item = _vehicles[index];
         return Expanded(
           child: Padding(
-            padding: EdgeInsets.only(right: index == _vehicleRates.length - 1 ? 0 : 6),
-            child: GestureDetector(
-              onTap: () => setState(() => _selectedVehicleIndex = index),
+            padding: EdgeInsets.only(right: index == 3 ? 0 : 6),
+            child: InkWell(
+              onTap: () => setState(() => _selectedVehicle = index),
+              borderRadius: BorderRadius.circular(14),
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(
-                  color: isSelected ? _navyDark : const Color(0xFFF8FAFC),
+                  color: selected ? _navy : const Color(0xFFF8FAFC),
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: isSelected ? _navyDark : const Color(0xFFE2E8F0),
+                    color: selected ? _navy : const Color(0xFFE2E8F0),
                   ),
                 ),
                 child: Column(
@@ -354,15 +254,15 @@ class _FacilityDetailsScreenState extends State<FacilityDetailsScreen> {
                     Icon(
                       item.icon,
                       size: 18,
-                      color: isSelected ? Colors.white : _navyDark,
+                      color: selected ? Colors.white : _navy,
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${item.label} •${item.priceLabel}',
+                      '${item.label} ₹${item.rate}',
                       style: TextStyle(
-                        fontSize: 10.5,
+                        color: selected ? Colors.white : _navy,
+                        fontSize: 10,
                         fontWeight: FontWeight.w700,
-                        color: isSelected ? Colors.white : _navyDark,
                       ),
                     ),
                   ],
@@ -375,7 +275,8 @@ class _FacilityDetailsScreenState extends State<FacilityDetailsScreen> {
     );
   }
 
-  Widget _buildFloorTabs() {
+  Widget _floorSelector() {
+    final floors = ['P1 Covered', 'P2 EV', 'Roof'];
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
@@ -383,35 +284,24 @@ class _FacilityDetailsScreenState extends State<FacilityDetailsScreen> {
         borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
-        children: List.generate(_floors.length, (index) {
-          final isSelected = _selectedFloorIndex == index;
+        children: List.generate(floors.length, (index) {
+          final selected = index == _selectedFloor;
           return Expanded(
-            child: GestureDetector(
-              onTap: () => setState(() => _selectedFloorIndex = index),
+            child: InkWell(
+              onTap: () => setState(() => _selectedFloor = index),
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 9),
-                decoration: BoxDecoration(
-                  color: isSelected ? Colors.white : Colors.transparent,
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: isSelected
-                      ? [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.05),
-                            blurRadius: 4,
-                            offset: const Offset(0, 1),
-                          ),
-                        ]
-                      : null,
-                ),
                 alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: selected ? Colors.white : Colors.transparent,
+                  borderRadius: BorderRadius.circular(14),
+                ),
                 child: Text(
-                  _floors[index],
+                  floors[index],
                   style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                    color: isSelected ? _navyDark : _textSecondary,
+                    color: selected ? _navy : _muted,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                   ),
-                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ),
@@ -421,82 +311,223 @@ class _FacilityDetailsScreenState extends State<FacilityDetailsScreen> {
     );
   }
 
-  Widget _buildLegendRow() {
-    return Wrap(
-      spacing: 14,
-      runSpacing: 6,
-      children: const [
-        _LegendItem(color: Color(0xFF22C55E), label: 'Available'),
-        _LegendItem(color: _redPrimary, label: 'Occupied'),
-        _LegendItem(color: _reservedBlue, label: 'Reserved'),
-        _LegendItem(color: _navyDark, label: 'Picked'),
+  Widget _spotTile(int index) {
+    final selected = index == _selectedSpot;
+    final available = _spots[index].$2;
+    final color = selected
+        ? _navy
+        : available
+        ? _green
+        : Colors.red;
+    return InkWell(
+      onTap: available ? () => setState(() => _selectedSpot = index) : null,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Text(
+          _spots[index].$1,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 11,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _bookingBar() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'Selected parking',
+                  style: TextStyle(color: _muted, fontSize: 11),
+                ),
+                Text(
+                  '${_spots[_selectedSpot].$1} • ₹$_total',
+                  style: const TextStyle(
+                    color: _navy,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          ElevatedButton(
+            onPressed: widget.onBookNow,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _teal,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+            ),
+            child: const Text('Book Now'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _bottomNavigation() {
+    final labels = ['Home', 'Explore', 'Bookings', 'Profile'];
+    final icons = [
+      Icons.home_outlined,
+      Icons.explore_outlined,
+      Icons.calendar_month_outlined,
+      Icons.person_outline,
+    ];
+
+    return SafeArea(
+      top: false,
+      child: Container(
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
+        ),
+        child: Row(
+          children: List.generate(labels.length, (index) {
+            final selected = index == _selectedTab;
+            return Expanded(
+              child: InkWell(
+                onTap: () {
+                  setState(() => _selectedTab = index);
+                  widget.onTabChanged?.call(index);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        icons[index],
+                        color: selected ? _green : _muted,
+                        size: 22,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        labels[index],
+                        style: TextStyle(
+                          color: selected ? _green : _muted,
+                          fontSize: 11,
+                          fontWeight: selected
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }),
+        ),
+      ),
+    );
+  }
+
+  BoxDecoration _cardDecoration() {
+    return BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(22),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withValues(alpha: 0.04),
+          blurRadius: 12,
+          offset: const Offset(0, 4),
+        ),
       ],
     );
   }
 
-  Widget _buildSpotGridContainer() {
-    final rowA = _spots.sublist(0, 4);
-    final rowB = _spots.sublist(4, 8);
-    final rowC = _spots.sublist(8, 12);
-
+  Widget _badge(String text, Color background, Color foreground) {
     return Container(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        color: background,
+        borderRadius: BorderRadius.circular(14),
       ),
-      child: Column(
+      child: Text(
+        text,
+        style: TextStyle(
+          color: foreground,
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+class _Amenity extends StatelessWidget {
+  const _Amenity({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF1F5F9),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: const [
-                    Icon(Icons.elevator_outlined, size: 13, color: _textSecondary),
-                    SizedBox(width: 4),
-                    Text(
-                      'Lift Lobby',
-                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: _textSecondary),
-                    ),
-                  ],
-                ),
-              ),
-              const Spacer(),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                decoration: BoxDecoration(
-                  color: _greenLightBg,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: const [
-                    Icon(Icons.bolt, size: 12, color: _greenPrimary),
-                    SizedBox(width: 2),
-                    Text(
-                      'EV Zone B',
-                      style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF166534)),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          Icon(icon, size: 14, color: const Color(0xFF64748B)),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: const TextStyle(
+              color: Color(0xFF64748B),
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
           ),
-          const SizedBox(height: 10),
-          _buildSpotRow(rowA),
-          const SizedBox(height: 10),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
-              Text('GATE IN', style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w700, color: _textSecondary, letterSpacing: 0.5)),
-              Icon(Icons.arrow_forward, size: 12, color: _textSecondary),
-              Text('MAIN LANE', style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w700, color: _textSecondary, letterSpacing: 0.5)),
-              Icon(Icons.arrow_forward, size: 12, color: _textSecondary),
+        ],
+      ),
+    );
+  }
+}
+
+class _Legend extends StatelessWidget {
+  const _Legend({required this.color, required this.label});
+
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 5),
+        Text(
+          label,
+          style: const TextStyle(color: Color(0xFF64748B), fontSize: 11),
+        ),
+      ],
+    );
+  }
+}

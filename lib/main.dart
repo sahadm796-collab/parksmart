@@ -7,7 +7,7 @@ import 'package:park_smart/screens/auth/parksmart_splash_screen.dart';
 import 'package:park_smart/screens/auth/verify_identity_screen.dart';
 import 'package:park_smart/screens/pages/parksmart_availability_forecast_screen.dart';
 import 'package:park_smart/screens/pages/parksmart_explore_screen.dart';
-import 'package:park_smart/screens/pages/parksmart_facility_details_screen.dart';
+import 'package:park_smart/screens/pages/facility_details_screen.dart';
 import 'package:park_smart/screens/pages/parksmart_home_screen.dart';
 import 'package:park_smart/screens/pages/parksmart_map_screen.dart';
 import 'package:park_smart/screens/pages/parksmart_smart_filters_screen.dart';
@@ -296,9 +296,10 @@ class ParkSmartApp extends StatelessWidget {
           case _facilityDetailsRoute:
             return MaterialPageRoute<void>(
               settings: settings,
-              builder: (context) => ParkSmartFacilityDetailsScreen(
+              builder: (context) => FacilityDetailsScreen(
                 onBookNow: () =>
                     Navigator.of(context).pushNamed(_parkingBookingRoute),
+                onTabChanged: (index) => _handleBottomTab(context, index),
               ),
             );
           case _filtersRoute:
